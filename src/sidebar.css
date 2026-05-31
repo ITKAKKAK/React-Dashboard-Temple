@@ -1,0 +1,604 @@
+/* ====================================================
+   1. GLOBAL LAYOUT SYSTEM (Full Screen)
+==================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8fafc;
+}
+
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ====================================================
+   2. TOP NAVBAR (Modern Dark Slate)
+==================================================== */
+.top-navbar {
+  height: 60px;
+   background-color: #166b3e; /* ពណ៌ខៀវក្រម៉ៅងងឹតដូចរូបភាពចុងក្រោយ */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 24px;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.navbar-brand h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.logout-btn {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 15px;
+  transition: background 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: #dc2626;
+}
+
+/* ====================================================
+   3. MAIN BODY LAYER (Sidebar + Content)
+==================================================== */
+.main-body {
+  display: flex;
+  flex: 1;
+  height: calc(100vh - 60px);
+}
+
+/* Sidebar Styling */
+.sidebar {
+  width: 250px;
+  background-color: #1f9355; /* ពណ៌ស៊ីគ្នានឹងរូបភាពចុងក្រោយរបស់អ្នក */
+  color: #94a3b8;
+  font-weight: bold;
+  font-size: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease;
+}
+
+.sidebar.closed {
+  width: 70px;
+}
+
+.sidebar-brand {
+  padding: 20px 24px;
+  border-bottom: 1px solid #334155;
+  color: white;
+  white-space: nowrap;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 10px 0;
+  margin: 0;
+}
+
+.sidebar-menu li {
+  margin: 4px 12px;
+}
+
+.sidebar-menu li a {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.sidebar-menu li a:hover {
+  background-color: #334155;
+  color: white;
+}
+
+.sidebar-menu li a .icon {
+  font-size: 18px;
+  margin-right: 12px;
+}
+
+/* ផ្ទាំងមាតិកាខាងស្តាំ (លាតពេញផ្ទៃ និងស្រឡះភ្នែក) */
+.main-content {
+  flex: 1;
+  background-color: #f8fafc;
+  padding: 35px;
+  overflow-y: auto;
+}
+
+/* ====================================================
+   4. DASHBOARD HOME (5 SUMMARY CARDS GRID)
+==================================================== */
+.dashboard-home {
+  width: 100%;
+  padding: 50px 74px;
+  font-weight: bold;
+  font-size: 2rem;
+  
+  
+}
+.dashboard-home>h2{
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-title {
+  font-size: 22px;
+  font-weight: bold;
+  color: #0f172a;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* បង្កើត Grid បង្ហាញកាតទាំង ៥ ឱ្យរៀបជួរគ្នាពេញអេក្រង់ */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+/* ស្ទីលកាតនីមួយៗ (រចនាបែប Clean & Premium) */
+.summary-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.card-info .card-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.card-info .card-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* ប្លុករង្វង់មូលសម្រាប់ដាក់រូប Icon */
+.card-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+/* ពណ៌ស្រទន់ (Soft Pastels) ទៅតាមប្រភេទកាតនីមួយៗ */
+.card-customers { background-color: #eff6ff; color: #2563eb; }
+.card-products { background-color: #f0fdf4; color: #16a34a; }
+.card-staff { background-color: #faf5ff; color: #9333ea; }
+.card-import { background-color: #fff7ed; color: #ea580c; }
+.card-invoice { background-color: #fff1f2; color: #e11d48; }
+/* ====================================================
+   5. BEAUTIFUL CUSTOMER TABLE SECTION
+==================================================== */
+/* ====================================================
+   5. BEAUTIFUL CUSTOMER TABLE SECTION (FULL SCREEN)
+==================================================== */
+.customer-section {
+  width: 100%; /* លាតពេញតួខ្លួន 100% */
+  margin: 0 auto;
+  padding: 40px 30px;
+}
+
+.customer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.customer-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.add-btn {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+  transition: all 0.2s ease;
+}
+
+.add-btn:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* ប្រអប់កុងតឺន័រតារាង - លាតពេញផ្ទៃ 100% */
+.table-container {
+  width: 100%; 
+  overflow-x: auto;
+  background-color: white;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.customer-table {
+  width: 100%; /* តារាងលាតសន្ធឹងពេញប្រអប់ */
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.customer-table th {
+  background-color: #f8fafc;
+  padding: 16px 24px; /* បង្កើនគម្លាតខាងក្នុងឱ្យធំស្រឡះ */
+  color: #64748b;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.customer-table td {
+  padding: 16px 24px; /* បង្កើនគម្លាតជួរដេកឱ្យស្អាតស្មើគ្នា */
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+/* បន្ថែមពណ៌ហាយឡាយនៅពេលយើយយកម៉ៅទៅដាក់លើជួរដេក */
+.customer-table tr:hover td {
+  background-color: #f8fafc; 
+}
+
+/* ស្ទីលស្ថានភាព (Status Badge) ឱ្យមូលទ្រវែងស្អាត */
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.status-badge.active {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.status-badge.inactive {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+/* គ្រុបប៊ូតុងសកម្មភាព */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.action-buttons button {
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.btn-view {
+  background-color: #1867b7;
+  color: #eff1f5;
+  padding: 6px 14px;
+  border-radius: 6px;
+}
+.btn-view:hover { background-color: #e2e8f0; }
+
+.btn-edit {
+   padding: 6px 14px;
+  border-radius: 6px;
+  background-color: #d27817;
+  color: #c9ced7;
+}
+.btn-edit:hover { background-color: #dbeafe; }
+
+.btn-delete {
+   padding: 6px 14px;
+  border-radius: 6px;
+  background-color: #e70606;
+  color: #f2f0f0;
+}
+.btn-delete:hover { background-color: #fee2e2; }
+
+
+
+/* ====================================================
+   6. PREMIUM FULL-PAGE FORM (MATCH FOR DARK DASHBOARD)
+==================================================== */
+.form-page-layout {
+  width: 100%;
+  background-color: white;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  padding: 20px; /* កាត់បន្ថយគម្លាតខាងក្នុងដើម្បីឱ្យក្បាលនិងខ្លួនជាប់គ្នា */
+}
+
+/* ក្បាលដុំ Form ខាងលើ */
+.form-page-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 40px 4px;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.form-page-header .header-icon {
+  font-size: 16px;
+}
+
+.form-page-header h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a; /* ពណ៌អក្សរដិតច្បាស់ */
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+/* ផ្ទៃតួខ្លួន Form ខាងក្នុង */
+.form-page-body {
+  padding: 24px 32px;
+}
+
+.form-input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+/* ចែកប្រអប់បញ្ចូលជា ២ ជួរស្មើគ្នា */
+.form-input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* ស្ទីលអក្សរ Label */
+.form-input-group label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.text-danger {
+  color: #ef4444;
+  margin-left: 2px;
+}
+
+/* ស្ទីល Input, Select, Textarea */
+.form-page-body input[type="text"],
+.form-page-body select,
+.form-page-body textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #334155;
+  background-color: #fff;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.form-page-body input:focus,
+.form-page-body select:focus,
+.form-page-body textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* ជួរប៊ូតុងខាងក្រោម */
+.form-page-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.btn-cancel-page {
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-cancel-page:hover { background-color: #e2e8f0; }
+
+.btn-submit-page {
+  background-color: #2563eb; /* ពណ៌ខៀវត្រូវនឹងប្រព័ន្ធដើម */
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+  transition: background 0.2s;
+}
+.btn-submit-page:hover { background-color: #1d4ed8; }
+
+
+/* ====================================================
+   8. MODERN PROFILE CARD VIEW (SPLIT LAYOUT WITH IMAGE)
+==================================================== */
+.profile-card-container {
+  display: flex;
+  width: 100%;
+  background-color: white;
+}
+
+/* ផ្ទាំងចំហៀងខាងឆ្វេង (ផ្នែករូបភាព) */
+.profile-left-panel {
+  width: 280px;
+  background-color: #fafafa;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* វង់មូលព័ទ្ធជុំវិញរូបភាព */
+.avatar-wrapper {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: white;
+  padding: 6px;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+}
+
+.customer-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.profile-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.profile-id-badge {
+  font-size: 12px;
+  font-weight: 700;
+  background-color: #e2e8f0;
+  color: #475569;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+/* ផ្ទាំងចំហៀងខាងស្តាំ (ផ្នែកព័ត៌មានលម្អិត) */
+.profile-right-panel {
+  flex: 1;
+  padding: 35px 40px;
+}
+
+.detail-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  margin-bottom: 8px;
+  letter-spacing: 0.8px;
+}
+
+.detail-value-box {
+  width: 100%;
+  padding: 11px 14px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.detail-value-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #334155;
+  line-height: 1.6;
+  min-height: 90px;
+}
+
+.btn-back-page {
+  background-color: #0f172a;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-back-page:hover {
+  background-color: #1e293b;
+  transform: translateX(-2px);
+}
